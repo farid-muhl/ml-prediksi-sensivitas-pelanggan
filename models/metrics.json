@@ -1,0 +1,129 @@
+{
+  "baris": 10000,
+  "jumlah_fitur": 18,
+  "model_terbaik": "Gradient Boosting",
+  "accuracy": 0.967,
+  "f1_macro": 0.9668,
+  "perbandingan": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.884,
+      "f1_macro": 0.8839
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9185,
+      "f1_macro": 0.9181
+    },
+    {
+      "model": "Gradient Boosting",
+      "accuracy": 0.967,
+      "f1_macro": 0.9668
+    }
+  ],
+  "labels": [
+    "Rendah",
+    "Sedang",
+    "Tinggi"
+  ],
+  "confusion_matrix": [
+    [
+      672,
+      18,
+      0
+    ],
+    [
+      9,
+      620,
+      20
+    ],
+    [
+      0,
+      19,
+      642
+    ]
+  ],
+  "distribusi": {
+    "Rendah": 3451,
+    "Sedang": 3243,
+    "Tinggi": 3306
+  },
+  "importance": [
+    {
+      "fitur": "nilai_transaksi_bruto_idr",
+      "nilai": 0.4656
+    },
+    {
+      "fitur": "subsidi_gratis_ongkir_idr",
+      "nilai": 0.2828
+    },
+    {
+      "fitur": "ongkos_kirim_riil_idr",
+      "nilai": 0.2456
+    },
+    {
+      "fitur": "nilai_transaksi_netto_idr",
+      "nilai": 0.03
+    },
+    {
+      "fitur": "wilayah_pengiriman",
+      "nilai": 0.0156
+    },
+    {
+      "fitur": "diskon_voucher_platform_idr",
+      "nilai": 0.0033
+    },
+    {
+      "fitur": "provinsi_penjual",
+      "nilai": 0.0028
+    },
+    {
+      "fitur": "provinsi_pembeli",
+      "nilai": 0.0011
+    },
+    {
+      "fitur": "usia_pembeli",
+      "nilai": 0.0011
+    },
+    {
+      "fitur": "layanan_ekspedisi",
+      "nilai": 0.0006
+    },
+    {
+      "fitur": "bulan",
+      "nilai": 0.0006
+    },
+    {
+      "fitur": "kategori_produk",
+      "nilai": 0.0
+    },
+    {
+      "fitur": "platform_ecommerce",
+      "nilai": 0.0
+    },
+    {
+      "fitur": "metode_pembayaran",
+      "nilai": 0.0
+    },
+    {
+      "fitur": "durasi_pengiriman_hari",
+      "nilai": 0.0
+    },
+    {
+      "fitur": "status_keterlambatan_pengiriman",
+      "nilai": 0.0
+    },
+    {
+      "fitur": "gender_pembeli",
+      "nilai": 0.0
+    },
+    {
+      "fitur": "hari_minggu",
+      "nilai": 0.0
+    }
+  ],
+  "target": {
+    "mode": "kolom target dari dataset",
+    "kolom": "indeks_sensitivitas_ongkir"
+  }
+}

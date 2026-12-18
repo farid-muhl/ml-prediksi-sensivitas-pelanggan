@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping Cost Sensitivity Prediction System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Machine Learning · E-Commerce UMKM Indonesia</p>
+    <h1>Shipping Cost Sensitivity Prediction System</h1>
+    <p class="sub">Prediksi seberapa sensitif konsumen terhadap ongkos kirim berdasarkan harga produk, wilayah, platform, dan metode pembayaran, sekaligus kelola data transaksi yang dipakai sistem.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="demoBanner" class="banner" hidden>
+    Mode demo: memakai data sintetis. Unggah dataset Kaggle asli di tab <b>Latih Ulang</b> agar model memakai data sesungguhnya.
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="predict">Prediksi</button>
+    <button class="tab" data-tab="data">Manajemen Data</button>
+    <button class="tab" data-tab="perf">Performa Model</button>
+    <button class="tab" data-tab="train">Latih Ulang</button>
+  </nav>
+
+  <section id="predict" class="panel active">
+    <div class="grid2">
+      <form id="form" class="card">
+        <h2>Data Transaksi</h2>
+        <div id="fields" class="fields"></div>
+        <button type="submit" class="btn">Prediksi Sensitivitas</button>
+      </form>
+      <div class="card" id="result">
+        <h2>Hasil</h2>
+        <p class="muted" id="placeholder">Isi form lalu tekan tombol prediksi.</p>
+        <div id="out" hidden>
+          <div class="res-head">
+            <div id="badge" class="badge"></div>
+            <div class="meter" title="Skor sensitivitas 0 (rendah) – 100 (tinggi)">
+              <span class="meter-lbl">Skor sensitivitas</span>
+              <b id="skor"></b>
+              <span class="meter-bar"><span id="skorFill"></span></span>
+            </div>
+          </div>
+          <p id="conf" class="conf"></p>
+          <p id="advice"></p>
+          <div id="probs"></div>
+
+          <details class="sec" open>
+            <summary>Keterangan</summary>
+            <p id="ringkasan"></p>
+            <p class="muted" id="arti"></p>
+            <div id="indikator"></div>
+          </details>
+
+          <details class="sec" open>
+            <summary>Faktor yang paling memengaruhi</summary>
+            <p class="muted small">Dibandingkan nilai umum di dataset (acuan). Ini pola yang dipelajari model, bukan hubungan sebab-akibat.</p>
+            <div id="faktor"></div>
+          </details>
+
+          <details class="sec" open>
+            <summary>Saran tindakan</summary>
+            <ol id="saranList" class="saran"></ol>
+            <div id="gabungan"></div>
+          </details>
+
+          <details class="sec">
+            <summary>Simulasi pilihan (what-if)</summary>
+            <p class="muted small">Hasil prediksi bila satu hal diubah, hal lain tetap.</p>
+            <div id="simulasi"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data" class="panel">
+    <div id="staleBar" class="banner" hidden>
+      <span id="staleTxt"></span>
+      <button class="btn sm" id="btnRetrain" type="button">Latih Ulang Model</button>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Cari di semua kolom...">
+        <select id="per" title="Baris per halaman">
+          <option>10</option><option selected>15</option><option>25</option><option>50</option><option>100</option>
+        </select>
+        <button class="btn sm" id="btnAdd" type="button">+ Tambah Data</button>
+        <button class="btn sm danger" id="btnDelSel" type="button" disabled>Hapus Terpilih</button>
+        <a class="btn sm ghost" href="/api/data/export">Ekspor CSV</a>
+      </div>
+      <p id="dataMsg" class="muted" role="status"></p>
+      <div class="tablewrap"><table id="dtable" class="dt"></table></div>
+      <div class="pager">
+        <button class="btn sm ghost" id="prev" type="button">&laquo; Sebelumnya</button>
+        <span id="pinfo" class="muted"></span>
+        <button class="btn sm ghost" id="next" type="button">Berikutnya &raquo;</button>
+      </div>
+    </div>
+    <dialog id="dlg">
+      <form id="dform">
+        <h2 id="dtitle"></h2>
+        <div id="dfields" class="fields"></div>
+        <div class="dact">
+          <button class="btn ghost" id="dcancel" type="button">Batal</button>
+          <button class="btn" type="submit">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <section id="perf" class="panel">
+    <div class="stats" id="stats"></div>
+    <div class="grid2">
+      <div class="card"><h2>Perbandingan Model</h2><div id="compare"></div></div>
+      <div class="card"><h2>Distribusi Kelas</h2><div id="dist"></div></div>
+      <div class="card"><h2>Confusion Matrix</h2><div id="cm"></div></div>
+      <div class="card"><h2>Fitur Paling Berpengaruh</h2><div id="imp"></div></div>
+    </div>
+    <p class="muted" id="targetInfo"></p>
+  </section>
+
+  <section id="train" class="panel">
+    <div class="card narrow">
+      <h2>Latih Ulang dengan Dataset Anda</h2>
+      <p class="muted">Unggah file CSV dari Kaggle. Kolom dikenali otomatis. Bila ada kolom sensitivitas, itu dipakai sebagai target. Bila tidak, target diturunkan dari rasio ongkir terhadap harga.</p>
+      <form id="upload">
+        <input type="file" id="file" accept=".csv" required>
+        <button class="btn" type="submit">Unggah &amp; Latih</button>
+      </form>
+      <p id="trainMsg" class="muted"></p>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
